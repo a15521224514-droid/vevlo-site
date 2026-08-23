@@ -46,39 +46,48 @@
   <main class="shell">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy that matches the product.</h1>
-    <p class="updated">Last updated: August 11, 2026. This policy applies when Vevlo is made available to users.</p>
+    <p class="updated">Last updated: August 23, 2026. This policy applies when Vevlo is made available to users.</p>
 
     <section class="intro" aria-label="Privacy summary">
       <h2>Summary</h2>
-      <p>Vevlo is designed to turn supported English video and audio into editable text and subtitle files on your device. Vevlo does not require an account, does not upload your media files or transcript projects to Vevlo servers for transcription, and does not include advertising, tracking, or analytics SDKs.</p>
+      <p>Vevlo helps you turn supported video, audio, or a recording you create in the app into editable transcripts and subtitles on your device. Vevlo does not require an account. Vevlo does not upload your media files or transcript projects to Vevlo servers for transcription, and the app does not include advertising, tracking, or analytics SDKs.</p>
     </section>
 
     <h2>1. Information stored on your device</h2>
-    <p>When you choose media in Vevlo, the app stores the imported source file, project metadata, transcript text, and temporary files needed to prepare or export your work in Vevlo’s local device storage. Vevlo also stores a local count of completed free transcriptions so it can apply the free-use limit.</p>
-    <p>You can delete a project in Vevlo. Deleting a project removes that project’s imported media, transcript, and project files from Vevlo’s local storage. Temporary processing and export files are cleaned up as part of the app’s normal workflow.</p>
+    <p>When you choose video or audio from Photos, Files, or the Vevlo Share Extension, Vevlo copies the selected file into local app storage so it can create a project. When you use Record Audio, Vevlo stores the recording and its recovery information locally on your device until you finish, import, or discard it. Vevlo stores project metadata, transcript text, subtitle tracks, display preferences, and temporary files needed to prepare or export your work in local device storage. Vevlo also stores a local count of completed free transcriptions so it can apply the free-use limit.</p>
+    <p>You can delete a project in Vevlo. Deleting a project removes that project’s imported media, transcript, subtitle tracks, prepared audio, and project files from Vevlo’s local storage. You can discard an unfinished recording in Vevlo. Temporary processing files are cleaned up as part of the app’s normal workflow. A file you have already shared or saved to another app, Files, or Photos is controlled by that destination and is not deleted by removing the Vevlo project.</p>
+    <p>Local app data may be included in an encrypted device backup or iCloud Backup according to the backup settings you choose for your device. Vevlo does not independently upload your projects to a Vevlo server.</p>
 
-    <h2>2. Speech recognition and media processing</h2>
-    <p>Vevlo requests permission to use Apple Speech Recognition for English transcription. Vevlo requests on-device speech-recognition capability where it is supported and does not use a Vevlo cloud service to transcribe your media. If on-device recognition is not available for a supported use case, Vevlo is designed to show an actionable message rather than silently switch to a Vevlo upload service.</p>
-    <p>Apple’s handling of its own operating system and speech services is governed by Apple’s policies. Vevlo does not promise that iCloud Photos or iCloud Drive will never download media that you have already stored with Apple; that download is separate from uploading media to Vevlo servers.</p>
+    <h2>2. Permissions, importing, and recording</h2>
+    <p>Vevlo requests Photos permission only when you choose a video from your Photos library. Files access is provided through Apple’s document picker, and the Share Extension receives only the item that you choose to share with Vevlo. Vevlo requests microphone permission only when you choose Record Audio. These permissions enable the features you select; Vevlo does not use them to collect media for advertising or analytics.</p>
+    <p>If a video or audio file is stored in iCloud Photos or iCloud Drive, iOS may download the file from your Apple account before Vevlo can import it. That download is separate from an upload to Vevlo.</p>
 
-    <h2>3. No account, advertising, tracking, or analytics</h2>
+    <h2>3. Speech recognition and language resources</h2>
+    <p>Vevlo can be configured for English, Chinese (Simplified), Japanese, Korean, Spanish, French, or German speech. It requests Apple on-device speech-recognition capabilities and Apple-provided language resources where they are supported by the device and operating system. Vevlo does not send your media or transcript to a Vevlo server or a third-party AI API for transcription.</p>
+    <p>Some languages require iOS to prepare or download language resources before transcription can begin. Availability can vary by device, iOS version, installed language resources, and Apple system limits. Apple’s handling of its operating system, language resources, and speech services is governed by Apple’s policies.</p>
+
+    <h2>4. Subtitle translation and enhancement</h2>
+    <p>When you choose Translate Subtitle, Vevlo uses Apple’s Translation framework and Apple-provided language resources for the source and target language you select. Vevlo does not operate a translation server and does not send subtitle text to a Vevlo server or a third-party paid AI API. Translation availability depends on the device, iOS version, language pair, and installed Apple language resources.</p>
+    <p>Subtitle Enhancement, cleanup, timing tools, and Custom Vocabulary run with rules and local project data in Vevlo. They do not call a third-party AI service.</p>
+
+    <h2>5. No account, advertising, tracking, or analytics</h2>
     <p>Vevlo does not create user accounts. The app does not include advertising SDKs, tracking SDKs, analytics SDKs, or a Vevlo backend for media or transcript processing. Vevlo does not sell or share personal information for cross-context behavioral advertising.</p>
     <p>This static website also does not use advertising, tracking, or analytics tools.</p>
 
-    <h2>4. Purchases</h2>
+    <h2>6. Purchases</h2>
     <p>Vevlo may offer a one-time Pro Lifetime purchase. Purchases, purchase verification, and Restore Purchase are handled by Apple through StoreKit and the App Store. Vevlo does not receive or store your payment card number or other payment-card information. Apple’s handling of purchase information is governed by Apple’s policies.</p>
 
-    <h2>5. Sharing exports</h2>
-    <p>When you use the iOS Share Sheet to send a TXT, SRT, or VTT file to another app, service, or person, that recipient’s privacy practices apply to the shared file. Vevlo does not control how another recipient handles a file after you share it.</p>
+    <h2>7. Sharing exports</h2>
+    <p>Vevlo can create TXT, SRT, VTT, and captioned-video exports. Vevlo shares an export only when you explicitly open the iOS Share Sheet and choose a destination. Once you share a file with another app, service, person, Files, or Photos, that destination’s privacy practices apply. Vevlo does not control how a recipient handles a file after you share it.</p>
 
-    <h2>6. Support email</h2>
+    <h2>8. Support email</h2>
     <p>If you email Vevlo Support, we use the information you voluntarily provide in your message—such as your email address, device details, app version, and description of the issue—to respond to and resolve your support request. We do not ask for passwords or payment-card information. Please avoid sending sensitive media or transcripts unless you choose to do so and it is necessary for support.</p>
     <p>Support correspondence is retained only as long as reasonably necessary to handle the request, maintain support records, or meet legal obligations.</p>
 
-    <h2>7. Children</h2>
+    <h2>9. Children</h2>
     <p>Vevlo is not designed to collect personal information from children. The app does not provide social features, user profiles, or direct messaging. If you believe a child has provided information directly to us through support email, contact us at the address below.</p>
 
-    <h2>8. Changes to this policy</h2>
+    <h2>10. Changes to this policy</h2>
     <p>If Vevlo’s data practices change, this policy will be updated before or when the relevant app update is released. Material changes will be reflected by an updated date on this page.</p>
 
     <section class="contact" aria-labelledby="contact-title">
