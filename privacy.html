@@ -11,9 +11,9 @@
     body { margin:0; background:var(--canvas); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif; line-height:1.65; }
     a { color:var(--accent); }
     .shell { width:min(840px,calc(100% - 40px)); margin:0 auto; }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:76px; }
+    .nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; min-height:76px; padding:8px 0; }
     .brand { color:var(--ink); font-size:1.25rem; font-weight:760; letter-spacing:-.035em; text-decoration:none; }
-    .nav-links { display:flex; gap:18px; color:var(--muted); font-size:.94rem; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:14px 18px; color:var(--muted); font-size:.94rem; }
     .nav-links a { color:inherit; text-decoration:none; }
     .nav-links a:hover,.nav-links a:focus-visible { color:var(--accent); }
     main { padding:55px 0 80px; }
@@ -39,7 +39,7 @@
   <header class="shell">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="index.html" aria-label="Vevlo home">Vevlo</a>
-      <div class="nav-links"><a href="index.html">Home</a><a href="support.html">Support</a></div>
+      <div class="nav-links"><a href="index.html">Home</a><a href="support.html">Support</a><a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a></div>
     </nav>
   </header>
 
@@ -75,10 +75,10 @@
     <p>This static website also does not use advertising, tracking, or analytics tools.</p>
 
     <h2>6. Purchases</h2>
-    <p>Vevlo may offer a one-time Pro Lifetime purchase. Purchases, purchase verification, and Restore Purchase are handled by Apple through StoreKit and the App Store. Vevlo does not receive or store your payment card number or other payment-card information. Apple’s handling of purchase information is governed by Apple’s policies.</p>
+    <p>Vevlo offers Monthly and Yearly Vevlo Pro subscriptions and a one-time Pro Lifetime purchase. Purchases, purchase verification, and Restore Purchase are handled by Apple through StoreKit and the App Store. Vevlo does not receive or store your payment card number or other payment-card information. Apple’s handling of purchase information is governed by Apple’s policies.</p>
 
     <h2>7. Sharing exports</h2>
-    <p>Vevlo can create TXT, SRT, VTT, and captioned-video exports. Vevlo shares an export only when you explicitly open the iOS Share Sheet and choose a destination. Once you share a file with another app, service, person, Files, or Photos, that destination’s privacy practices apply. Vevlo does not control how a recipient handles a file after you share it.</p>
+    <p>Vevlo can create TXT, SRT, and VTT exports. Vevlo shares an export only when you explicitly open the iOS Share Sheet and choose a destination. Once you share a file with another app, service, person, Files, or Photos, that destination’s privacy practices apply. Vevlo does not control how a recipient handles a file after you share it.</p>
 
     <h2>8. Support email</h2>
     <p>If you email Vevlo Support, we use the information you voluntarily provide in your message—such as your email address, device details, app version, and description of the issue—to respond to and resolve your support request. We do not ask for passwords or payment-card information. Please avoid sending sensitive media or transcripts unless you choose to do so and it is necessary for support.</p>
@@ -96,6 +96,6 @@
     </section>
   </main>
 
-  <footer class="shell"><div class="footer-row"><span>© 2026 Vevlo</span><div class="footer-links"><a href="index.html">Home</a><a href="support.html">Support</a></div></div></footer>
+  <footer class="shell"><div class="footer-row"><span>© 2026 Vevlo</span><div class="footer-links"><a href="index.html">Home</a><a href="support.html">Support</a><a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a></div></div></footer>
 </body>
 </html>

@@ -11,9 +11,9 @@
     body { margin:0; background:var(--canvas); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif; line-height:1.6; }
     a { color:var(--accent); }
     .shell { width:min(900px,calc(100% - 40px)); margin:0 auto; }
-    .nav { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:76px; }
+    .nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; min-height:76px; padding:8px 0; }
     .brand { color:var(--ink); font-size:1.25rem; font-weight:760; letter-spacing:-.035em; text-decoration:none; }
-    .nav-links { display:flex; gap:18px; color:var(--muted); font-size:.94rem; }
+    .nav-links { display:flex; flex-wrap:wrap; gap:14px 18px; color:var(--muted); font-size:.94rem; }
     .nav-links a { color:inherit; text-decoration:none; }
     .nav-links a:hover,.nav-links a:focus-visible { color:var(--accent); }
     main { padding:58px 0 80px; }
@@ -46,7 +46,7 @@
   <header class="shell">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="index.html" aria-label="Vevlo home">Vevlo</a>
-      <div class="nav-links"><a href="index.html">Home</a><a href="privacy.html">Privacy</a></div>
+      <div class="nav-links"><a href="index.html">Home</a><a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a><a href="privacy.html">Privacy</a></div>
     </nav>
   </header>
 
@@ -67,8 +67,8 @@
         <ul>
           <li>Import video from Photos or supported video and audio from Files</li>
           <li>Record Audio, then transcribe the finished recording</li>
-          <li>Edit, enhance, translate, and export subtitles</li>
-          <li>Create a captioned video with subtitles burned into the picture</li>
+          <li>Edit subtitle cues and adjust timing, or unlock Vevlo Pro for subtitle enhancement, translation, and bilingual workflows</li>
+          <li>Export standard TXT, SRT, and WebVTT files via the iOS Share Sheet</li>
         </ul>
       </section>
       <section class="card">
@@ -101,23 +101,23 @@
       </details>
       <details>
         <summary>How do translation and subtitle tracks work?</summary>
-        <p>Vevlo keeps your Original transcript separate from Enhanced and translated tracks. Use Enhance Subtitles to create an Enhanced track, or Translate Subtitle to create a translated track. Choose Original, Enhanced, Translation, or Both to control what you review and export. Translation uses Apple on-device language resources and availability can vary by language pair and iOS version.</p>
+        <p>Subtitle enhancement, translation, and bilingual subtitle workflows are Vevlo Pro features. Vevlo keeps your Original transcript separate from Enhanced and translated tracks. Use Enhance Subtitles to create an Enhanced track, or Translate Subtitle to create a translated track. Choose Original, Enhanced, Translation, or Both to control what you review and export. Translation uses Apple on-device language resources and availability can vary by language pair and iOS version.</p>
       </details>
       <details>
         <summary>Can I edit or improve subtitles?</summary>
-        <p>Yes. You can edit original subtitle text, split or merge cues, adjust timing, use Custom Vocabulary, and run Light Cleanup or Standard Cleanup. Review the result before publishing, especially for names, technical terms, or low-quality audio.</p>
+        <p>Yes. You can edit original subtitle text and adjust cue timing. Vevlo Pro adds subtitle enhancement workflows. Review the result before publishing, especially for names, technical terms, or low-quality audio.</p>
       </details>
       <details>
-        <summary>How do I export captions or create a captioned video?</summary>
-        <p>Choose Export to create TXT, SRT, or VTT files for the subtitle track currently shown in Vevlo. Create Captioned Video produces a new video with the current subtitle track burned into the picture. Use the iOS Share Sheet to save or send the generated file.</p>
+        <summary>How do I export TXT, SRT, or VTT subtitle files?</summary>
+        <p>Choose Export to create TXT, SRT, or VTT files for the subtitle track currently shown in Vevlo. Use the iOS Share Sheet to save or send the generated file.</p>
       </details>
       <details>
         <summary>How does Record Audio work?</summary>
-        <p>Tap Record Audio, choose the spoken language, and allow microphone access. You can pause, resume, finish, or discard a recording. Free recording is limited to 10 minutes. Pro Lifetime supports recordings up to 4 hours. Finished recordings are saved locally and can be imported into a Vevlo project for transcription.</p>
+        <p>Tap Record Audio, choose the spoken language, and allow microphone access. You can pause, resume, finish, or discard a recording. Free recording is limited to 10 minutes. Vevlo Pro supports longer recordings. Finished recordings are saved locally and can be imported into a Vevlo project for transcription.</p>
       </details>
       <details>
         <summary>How do purchases work?</summary>
-        <p>Free includes 3 completed transcriptions. Pro Lifetime is a one-time purchase for unlimited on-device transcription and Record Audio up to 4 hours. To restore a prior purchase, open Settings or the Pro screen and choose Restore Purchase. Purchases and Restore Purchase are handled through Apple’s App Store and StoreKit.</p>
+        <p>Free includes 3 completed transcriptions for new video, audio, or recordings up to 10 minutes each, including cue editing and TXT, SRT, and VTT export. Translation, bilingual subtitle workflows, and subtitle enhancement are Pro features. Vevlo Pro (Monthly, Yearly, or one-time Pro Lifetime purchase) unlocks unlimited completed transcriptions, longer media and recordings, subtitle enhancement, translation, and bilingual subtitle workflows. To restore a prior purchase, open Settings or the Pro screen and choose Restore Purchase. Purchases and Restore Purchase are handled through Apple’s App Store and StoreKit.</p>
       </details>
       <details>
         <summary>What should I include in a support request?</summary>
@@ -128,6 +128,6 @@
     <p class="note">Vevlo does not require an account. Your media and projects stay in Vevlo’s local device storage unless you choose to share an export. See the Privacy Policy for details.</p>
   </main>
 
-  <footer class="shell"><div class="footer-row"><span>© 2026 Vevlo</span><div class="footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a></div></div></footer>
+  <footer class="shell"><div class="footer-row"><span>© 2026 Vevlo</span><div class="footer-links"><a href="index.html">Home</a><a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a><a href="privacy.html">Privacy Policy</a></div></div></footer>
 </body>
 </html>

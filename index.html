@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vevlo turns supported video, audio, and recordings into editable transcripts, subtitles, and captioned videos on your iPhone.">
+  <meta name="description" content="Vevlo turns supported video, audio, and recordings into editable transcripts, timed subtitles, and standard TXT, SRT, or VTT files on your iPhone and iPad.">
   <title>Vevlo — Video and Audio to Text</title>
   <style>
     :root {
@@ -34,17 +34,20 @@
     .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
     .nav {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 12px 24px;
       min-height: 76px;
+      padding: 8px 0;
     }
     .brand { color: var(--ink); font-size: 1.25rem; font-weight: 760; letter-spacing: -0.035em; text-decoration: none; }
-    .nav-links { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 0.94rem; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; color: var(--muted); font-size: 0.94rem; }
     .nav-links a { text-decoration: none; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
     .eyebrow { color: var(--accent); font-size: 0.82rem; font-weight: 750; letter-spacing: 0.11em; text-transform: uppercase; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr); gap: 60px; align-items: center; padding: 74px 0 90px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr); gap: 60px; align-items: center; padding: 74px 0 90px; }
+    .hero > *, .grid > *, .workflow > *, .promise > * { min-width: 0; }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 700px; margin-bottom: 22px; font-size: clamp(2.7rem, 6vw, 5.25rem); letter-spacing: -0.066em; line-height: 0.98; }
     .lede { max-width: 620px; margin-bottom: 28px; color: var(--muted); font-size: clamp(1.08rem, 2vw, 1.27rem); }
@@ -107,18 +110,32 @@
     .promise { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 36px; border-radius: var(--radius); background: #172033; color: #fff; }
     .promise p { margin: 0; color: #cbd5e8; }
     .promise h2 { margin-bottom: 0; }
+    .promise-cta { margin-top: 18px; }
+    .button-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #172033;
+      font-weight: 740;
+      text-decoration: none;
+    }
+    .button-light:hover, .button-light:focus-visible { background: #eaf0ff; }
     footer { padding: 30px 0 44px; color: var(--muted); font-size: 0.88rem; }
     .footer-row { display: flex; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); padding-top: 26px; }
-    .footer-links { display: flex; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
     .footer-links a { color: var(--muted); }
     .footer-links a:hover, .footer-links a:focus-visible { color: var(--accent); }
     @media (max-width: 760px) {
       .nav { min-height: 64px; }
-      .hero { grid-template-columns: 1fr; gap: 35px; padding: 48px 0 62px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 35px; padding: 48px 0 62px; }
       .device-card { min-height: 390px; }
       .phone { min-height: 348px; }
-      .grid, .promise { grid-template-columns: 1fr; }
-      .workflow { grid-template-columns: 1fr 1fr; }
+      .grid, .promise { grid-template-columns: minmax(0, 1fr); }
+      .workflow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .step:nth-child(2) { border-right: 0; }
       .step:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .footer-row { align-items: flex-start; flex-direction: column; }
@@ -126,7 +143,10 @@
     @media (max-width: 480px) {
       .shell { width: min(100% - 28px, 1120px); }
       .nav-links { gap: 12px; font-size: 0.86rem; }
-      .workflow { grid-template-columns: 1fr; }
+      h1 { font-size: 2.35rem; }
+      .device-card { min-height: 0; padding: 14px; }
+      .phone { min-height: 348px; padding: 18px; }
+      .workflow { grid-template-columns: minmax(0, 1fr); }
       .step, .step:nth-child(2) { border-right: 0; border-bottom: 1px solid var(--line); }
       .step:last-child { border-bottom: 0; }
     }
@@ -149,10 +169,11 @@
       <div>
         <p class="eyebrow">Video &amp; audio to text</p>
         <h1>Turn your media into a file you can use.</h1>
-        <p class="lede">Vevlo helps you turn supported video, audio, and recordings into editable transcripts, subtitles, and captioned videos—right on your iPhone.</p>
+        <p class="lede">Vevlo helps you turn supported video, audio, and recordings into editable transcripts and timed subtitles—exporting clean TXT, SRT, or VTT files on your iPhone and iPad.</p>
         <p class="trust-line">No account. No media upload to Vevlo servers. No subscription required to get started.</p>
         <div class="download-block">
-          <span class="coming-soon">App Store listing coming soon.</span>
+          <a class="button" href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+          <span class="coming-soon">3 free transcriptions (up to 10 min each)</span>
         </div>
       </div>
       <div class="device-card" aria-label="Illustration of the Vevlo import screen">
@@ -178,8 +199,8 @@
         <div class="workflow" aria-label="Vevlo workflow">
           <div class="step"><span>01</span><strong>Import or record</strong><p class="format-note">Choose media from Photos or Files, or record audio in Vevlo.</p></div>
           <div class="step"><span>02</span><strong>Transcribe</strong><p class="format-note">Choose the spoken language and create timed text on device where supported.</p></div>
-          <div class="step"><span>03</span><strong>Review</strong><p class="format-note">Edit cues, enhance subtitles, translate, and jump to the matching media moment.</p></div>
-          <div class="step"><span>04</span><strong>Export</strong><p class="format-note">Share TXT, SRT, VTT, or a new video with captions burned in.</p></div>
+          <div class="step"><span>03</span><strong>Review</strong><p class="format-note">Edit cue text, adjust timing, and jump to the matching media moment. Vevlo Pro adds subtitle enhancement, translation, and bilingual workflows.</p></div>
+          <div class="step"><span>04</span><strong>Export</strong><p class="format-note">Export and share standard UTF-8 TXT, SRT, or WebVTT subtitle files via the iOS Share Sheet.</p></div>
         </div>
       </div>
     </section>
@@ -208,6 +229,7 @@
           </article>
         </div>
         <p class="format-note">Vevlo supports MP4, MOV, MP3, M4A, and WAV. Choose English, Chinese (Simplified), Japanese, Korean, Spanish, French, or German for speech recognition. Language availability depends on your device, iOS version, and Apple language resources. Review subtitles before publishing—recognition quality depends on the recording.</p>
+        <p class="format-note"><strong>Free &amp; Vevlo Pro:</strong> Free includes 3 completed transcriptions for new video, audio, or recordings up to 10 minutes each, including cue editing and TXT, SRT, and VTT export. Vevlo Pro (Monthly, Yearly, or one-time Pro Lifetime) unlocks unlimited completed transcriptions, longer media and recordings, subtitle enhancement, translation, and bilingual subtitle workflows.</p>
       </div>
     </section>
 
@@ -215,7 +237,12 @@
       <div class="shell">
         <div class="promise">
           <h2>Private by design.<br>Simple by default.</h2>
-          <p>Vevlo does not require an account. It does not upload your media files to Vevlo servers for transcription, and it does not include advertising, tracking, or analytics SDKs.</p>
+          <div>
+            <p>Vevlo does not require an account. It does not upload your media files to Vevlo servers for transcription, and it does not include advertising, tracking, or analytics SDKs.</p>
+            <div class="promise-cta">
+              <a class="button-light" href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -225,6 +252,7 @@
     <div class="footer-row">
       <span>© 2026 Vevlo</span>
       <div class="footer-links">
+        <a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a>
         <a href="support.html">Support</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
