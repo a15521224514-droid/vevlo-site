@@ -27,6 +27,7 @@
     .intro p:last-child, .contact p:last-child { margin-bottom:0; }
     ul { padding-left:20px; }
     li + li { margin-top:8px; }
+    code { overflow-wrap:anywhere; font-size:.92em; }
     .contact { margin-top:35px; background:#eef3ff; }
     footer { padding:30px 0 44px; color:var(--muted); font-size:.88rem; }
     .footer-row { display:flex; justify-content:space-between; gap:18px; border-top:1px solid var(--line); padding-top:26px; }
@@ -46,11 +47,11 @@
   <main class="shell">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy that matches the product.</h1>
-    <p class="updated">Last updated: August 23, 2026. This policy applies when Vevlo is made available to users.</p>
+    <p class="updated">Last updated: November 20, 2026. This policy applies when Vevlo is made available to users.</p>
 
     <section class="intro" aria-label="Privacy summary">
       <h2>Summary</h2>
-      <p>Vevlo helps you turn supported video, audio, or a recording you create in the app into editable transcripts and subtitles on your device. Vevlo does not require an account. Vevlo does not upload your media files or transcript projects to Vevlo servers for transcription, and the app does not include advertising, tracking, or analytics SDKs.</p>
+      <p>Vevlo helps you turn supported video, audio, or a recording you create in the app into editable transcripts and subtitles on your device. Vevlo does not require an account. Vevlo does not upload your media files or transcript projects to Vevlo servers for transcription, and the app does not include advertising, tracking, or analytics SDKs. If you optionally configure your own DeepSeek API key and trigger Project Brief or Creator Pack generation with DeepSeek, only the text required for that request is sent directly from your device to DeepSeek’s official API (see Section 5).</p>
     </section>
 
     <h2>1. Information stored on your device</h2>
@@ -70,24 +71,41 @@
     <p>When you choose Translate Subtitle, Vevlo uses Apple’s Translation framework and Apple-provided language resources for the source and target language you select. Vevlo does not operate a translation server and does not send subtitle text to a Vevlo server or a third-party paid AI API. Translation availability depends on the device, iOS version, language pair, and installed Apple language resources.</p>
     <p>Subtitle Enhancement, cleanup, timing tools, and Custom Vocabulary run with rules and local project data in Vevlo. They do not call a third-party AI service.</p>
 
-    <h2>5. No account, advertising, tracking, or analytics</h2>
+    <h2>5. Optional third-party cloud AI features (Project Brief &amp; Creator Pack)</h2>
+    <p>Vevlo performs speech recognition, subtitle editing, enhancement, and translation locally on your device without Vevlo servers. Project Brief and Creator Pack also support on-device Apple Intelligence where available. DeepSeek is used only if DeepSeek is selected as the AI provider, you enter your own DeepSeek API key, and you explicitly trigger a request:</p>
+    <ul>
+      <li><strong>User-initiated BYOK and Keychain storage:</strong> Vevlo does not include a built-in developer DeepSeek API key. Any personal DeepSeek API key you enter is stored locally in your device’s Keychain with this-device-only accessibility and is used solely to authenticate requests directly to DeepSeek.</li>
+      <li><strong>Data transmitted:</strong>
+        <ul>
+          <li><em>Testing your key in Settings:</em> Sends an authenticated HTTPS GET request to DeepSeek’s models endpoint (<code>https://api.deepseek.com/models</code>) with your API key header and no media or transcript content.</li>
+          <li><em>Project Brief generation:</em> Sends an authenticated HTTPS POST request directly to DeepSeek (<code>https://api.deepseek.com/chat/completions</code>) containing only the current project’s transcript text (along with section timestamps when processed in chunks and the selected language name).</li>
+          <li><em>Creator Pack generation:</em> Sends an authenticated HTTPS POST request directly to DeepSeek (<code>https://api.deepseek.com/chat/completions</code>) containing only the compressed Project Brief (summary, key points with timestamps, and chapters with timestamps) and target output language, without sending the full raw transcript.</li>
+          <li>Vevlo never sends raw video or raw audio files to DeepSeek.</li>
+        </ul>
+      </li>
+      <li><strong>Direct transmission and no Vevlo intermediary server:</strong> Requests go directly via HTTPS from your device to DeepSeek’s official API servers (<code>api.deepseek.com</code>). Data does not pass through any Vevlo intermediary server, and Vevlo does not collect or store the transmitted requests.</li>
+      <li><strong>Explicit disclosure, cost confirmation, and billing:</strong> Before sending Project Brief or Creator Pack text to DeepSeek, Vevlo shows a first-use privacy disclosure requiring your explicit acceptance and presents an estimated token cost confirmation dialog before each generation or regeneration request. If you cancel or decline, no request is sent and your local data remains intact. API usage is billed directly to your personal DeepSeek account by DeepSeek; Vevlo does not charge for these API calls.</li>
+      <li><strong>Third-party handling and retention:</strong> Once data is transmitted using your personal API key, how DeepSeek handles, retains, logs, or processes API inputs on its servers is governed exclusively by DeepSeek’s own API terms and privacy policy, which Vevlo does not control and cannot independently verify.</li>
+    </ul>
+
+    <h2>6. No account, advertising, tracking, or analytics</h2>
     <p>Vevlo does not create user accounts. The app does not include advertising SDKs, tracking SDKs, analytics SDKs, or a Vevlo backend for media or transcript processing. Vevlo does not sell or share personal information for cross-context behavioral advertising.</p>
     <p>This static website also does not use advertising, tracking, or analytics tools.</p>
 
-    <h2>6. Purchases</h2>
+    <h2>7. Purchases</h2>
     <p>Vevlo offers Monthly and Yearly Vevlo Pro subscriptions and a one-time Pro Lifetime purchase. Purchases, purchase verification, and Restore Purchase are handled by Apple through StoreKit and the App Store. Vevlo does not receive or store your payment card number or other payment-card information. Apple’s handling of purchase information is governed by Apple’s policies.</p>
 
-    <h2>7. Sharing exports</h2>
+    <h2>8. Sharing exports</h2>
     <p>Vevlo can create TXT, SRT, and VTT exports. Vevlo shares an export only when you explicitly open the iOS Share Sheet and choose a destination. Once you share a file with another app, service, person, Files, or Photos, that destination’s privacy practices apply. Vevlo does not control how a recipient handles a file after you share it.</p>
 
-    <h2>8. Support email</h2>
+    <h2>9. Support email</h2>
     <p>If you email Vevlo Support, we use the information you voluntarily provide in your message—such as your email address, device details, app version, and description of the issue—to respond to and resolve your support request. We do not ask for passwords or payment-card information. Please avoid sending sensitive media or transcripts unless you choose to do so and it is necessary for support.</p>
     <p>Support correspondence is retained only as long as reasonably necessary to handle the request, maintain support records, or meet legal obligations.</p>
 
-    <h2>9. Children</h2>
+    <h2>10. Children</h2>
     <p>Vevlo is not designed to collect personal information from children. The app does not provide social features, user profiles, or direct messaging. If you believe a child has provided information directly to us through support email, contact us at the address below.</p>
 
-    <h2>10. Changes to this policy</h2>
+    <h2>11. Changes to this policy</h2>
     <p>If Vevlo’s data practices change, this policy will be updated before or when the relevant app update is released. Material changes will be reflected by an updated date on this page.</p>
 
     <section class="contact" aria-labelledby="contact-title">
