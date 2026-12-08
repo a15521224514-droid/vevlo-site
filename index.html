@@ -292,19 +292,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var src = (params.get("src") || "").trim().toLowerCase();
-      var allowed = { website: "website", x: "x", youtube: "youtube", ph: "producthunt", reddit: "reddit" };
-      var ct = allowed[src];
-      if (!ct) return;
-      var target = "https://apps.apple.com/app/apple-store/id6801074298?pt=129304318&ct=" + encodeURIComponent(ct) + "&mt=8";
-      var links = document.querySelectorAll("a[data-appstore-link]");
-      for (var i = 0; i < links.length; i++) {
-        links[i].setAttribute("href", target);
-      }
-    })();
-  </script>
+  <script src="appstore-links.js"></script>
 </body>
 </html>

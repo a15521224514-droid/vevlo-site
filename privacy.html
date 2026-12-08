@@ -40,14 +40,14 @@
   <header class="shell">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="index.html" aria-label="Vevlo home">Vevlo</a>
-      <div class="nav-links"><a href="index.html">Home</a><a href="support.html">Support</a><a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a></div>
+      <div class="nav-links"><a href="index.html">Home</a><a href="support.html">Support</a><a data-appstore-link href="https://apps.apple.com/app/apple-store/id6801074298?pt=129304318&amp;ct=website&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store</a></div>
     </nav>
   </header>
 
   <main class="shell">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy that matches the product.</h1>
-    <p class="updated">Last updated: November 20, 2026. This policy applies when Vevlo is made available to users.</p>
+    <p class="updated">Last updated: December 8, 2026. This policy applies when Vevlo is made available to users.</p>
 
     <section class="intro" aria-label="Privacy summary">
       <h2>Summary</h2>
@@ -85,7 +85,7 @@
       </li>
       <li><strong>Direct transmission and no Vevlo intermediary server:</strong> Requests go directly via HTTPS from your device to DeepSeek’s official API servers (<code>api.deepseek.com</code>). Data does not pass through any Vevlo intermediary server, and Vevlo does not collect or store the transmitted requests.</li>
       <li><strong>Explicit disclosure, cost confirmation, and billing:</strong> Before sending Project Brief or Creator Pack text to DeepSeek, Vevlo shows a first-use privacy disclosure requiring your explicit acceptance and presents an estimated token cost confirmation dialog before each generation or regeneration request. If you cancel or decline, no request is sent and your local data remains intact. API usage is billed directly to your personal DeepSeek account by DeepSeek; Vevlo does not charge for these API calls.</li>
-      <li><strong>Third-party handling and retention:</strong> Once data is transmitted using your personal API key, how DeepSeek handles, retains, logs, or processes API inputs on its servers is governed exclusively by DeepSeek’s own API terms and privacy policy, which Vevlo does not control and cannot independently verify.</li>
+      <li><strong>Third-party API caching, handling, and retention:</strong> Requests sent with your personal API key go to the DeepSeek Open Platform (<code>api.deepseek.com</code>) and are governed by the <a href="https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html" target="_blank" rel="noopener noreferrer">DeepSeek Open Platform Terms of Service</a> (which apply to developer API usage and are distinct from DeepSeek’s consumer chat policy) and DeepSeek’s official API documentation. According to DeepSeek’s official <a href="https://api-docs.deepseek.com/guides/kv_cache" target="_blank" rel="noopener noreferrer">Context Caching documentation</a>, DeepSeek API Context Caching on Disk is enabled by default for all API users: request prefixes are temporarily written to disk cache and automatically cleared once no longer in use (described by DeepSeek as usually within a few hours to a few days). DeepSeek’s Open Platform Terms of Service do not provide a default zero-data-retention guarantee and permit DeepSeek to handle or retain records as necessary for legal compliance or enforcement of violations. Vevlo does not control and cannot independently verify DeepSeek’s server-side caching, logging, or retention duration, and does not state a fixed retention period on DeepSeek’s behalf. On the App Store privacy label, this optional BYOK feature is accordingly disclosed as <em>Other User Content</em> linked to your personal DeepSeek API key account solely for <em>App Functionality</em>, with no tracking. Please review DeepSeek’s current Open Platform Terms before submitting sensitive content.</li>
     </ul>
 
     <h2>6. No account, advertising, tracking, or analytics</h2>
@@ -114,6 +114,7 @@
     </section>
   </main>
 
-  <footer class="shell"><div class="footer-row"><span>© 2026 Vevlo</span><div class="footer-links"><a href="index.html">Home</a><a href="support.html">Support</a><a href="https://apps.apple.com/us/app/vevlo/id6801074298" target="_blank" rel="noopener noreferrer">App Store</a></div></div></footer>
+  <footer class="shell"><div class="footer-row"><span>© 2026 Vevlo</span><div class="footer-links"><a href="index.html">Home</a><a href="support.html">Support</a><a data-appstore-link href="https://apps.apple.com/app/apple-store/id6801074298?pt=129304318&amp;ct=website&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store</a></div></div></footer>
+  <script src="appstore-links.js"></script>
 </body>
 </html>
