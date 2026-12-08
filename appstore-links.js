@@ -95,7 +95,7 @@
     return "";
   }
 
-  function storefrontFromLocales(locales) {
+  function explicitLocaleStorefront(locales, allowUS) {
     if (!locales || !locales.length) return "";
     for (var i = 0; i < locales.length; i++) {
       var raw = locales[i];
@@ -104,7 +104,9 @@
       for (var j = 1; j < parts.length; j++) {
         if (/^[A-Za-z]{2}$/.test(parts[j])) {
           var region = parts[j].toLowerCase();
-          if (hasOwn(VALID_STOREFRONTS, region)) return region;
+          if (hasOwn(VALID_STOREFRONTS, region)) {
+            if (allowUS || region !== "us") return region;
+          }
         }
       }
       var lang = (parts[0] || "").toLowerCase();
@@ -115,6 +117,13 @@
   }
 
   function resolveDesktopStorefront(options) {
+    var locales = (options && options.languages) || [];
+    // 1. Explicit non-US primary browser locale (e.g. zh-CN, ko-KR, ja-JP, zh-TW, de-DE, en-GB)
+    //    takes precedence over ambiguous shared-offset timezones (e.g. UTC+8 Asia/Taipei on zh-CN systems).
+    var explicitNonUS = locales.length ? explicitLocaleStorefront([locales[0]], false) : "";
+    if (explicitNonUS) return explicitNonUS;
+
+    // 2. For default en-US or bare-language browsers, use IANA timezone (e.g. English UI in Seoul/Tokyo/Shanghai/Berlin).
     var tz = options && options.timeZone;
     if (!tz) {
       try {
@@ -126,8 +135,8 @@
     var fromTz = storefrontFromTimeZone(tz);
     if (fromTz) return fromTz;
 
-    var locales = (options && options.languages) || [];
-    return storefrontFromLocales(locales);
+    // 3. Final fallback to explicit en-US locale if present, else country-neutral.
+    return explicitLocaleStorefront(locales, true);
   }
 
   function buildAppStoreURL(options) {
